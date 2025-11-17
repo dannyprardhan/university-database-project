@@ -1,0 +1,66 @@
+-- University Management Database Schema
+
+-- Departments table
+CREATE TABLE Departments (
+    department_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    department_name TEXT NOT NULL,
+    college TEXT NOT NULL,
+    established_year INTEGER
+);
+
+-- Instructors table  
+CREATE TABLE Instructors (
+    instructor_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    department_id INTEGER,
+    academic_rank TEXT CHECK(academic_rank IN ('Lecturer', 'Assistant Professor', 'Associate Professor', 'Professor')),
+    hire_date DATE,
+    salary REAL,
+    FOREIGN KEY (department_id) REFERENCES Departments(department_id)
+);
+
+-- Courses table
+CREATE TABLE Courses (
+    course_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    course_code TEXT NOT NULL UNIQUE,
+    course_name TEXT NOT NULL,
+    department_id INTEGER,
+    credits INTEGER CHECK(credits IN (1, 2, 3, 4)),
+    difficulty_level TEXT CHECK(difficulty_level IN ('Introductory', 'Intermediate', 'Advanced', 'Expert')),
+    instructor_id INTEGER,
+    max_capacity INTEGER,
+    FOREIGN KEY (department_id) REFERENCES Departments(department_id),
+    FOREIGN KEY (instructor_id) REFERENCES Instructors(instructor_id)
+);
+
+-- Students table (Main table with all data types)
+CREATE TABLE Students (
+    student_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    university_id TEXT UNIQUE NOT NULL,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    major TEXT NOT NULL,
+    academic_standing TEXT CHECK(academic_standing IN ('Freshman', 'Sophomore', 'Junior', 'Senior', 'Graduate')),
+    sat_score INTEGER CHECK(sat_score BETWEEN 400 AND 1600),
+    gpa REAL CHECK(gpa BETWEEN 0.0 AND 4.0),
+    enrollment_date DATE,
+    graduation_year INTEGER,
+    email TEXT,
+    international_student BOOLEAN
+);
+
+-- Enrollments table
+CREATE TABLE Enrollments (
+    enrollment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER,
+    course_id INTEGER,
+    enrollment_date DATE,
+    semester TEXT CHECK(semester IN ('Fall', 'Spring', 'Summer', 'Winter')),
+    academic_year INTEGER,
+    final_grade TEXT CHECK(final_grade IN ('A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F', 'W')),
+    credits_earned INTEGER,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id),
+    UNIQUE(student_id, course_id, semester, academic_year)
+);

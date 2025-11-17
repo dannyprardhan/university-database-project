@@ -24,4 +24,4 @@ A comprehensive SQLite database for university course management with 1000+ stud
 
 1. Clone this repository:
 ```bash
-git clone https://github.com/yourusername/university-database-project.git
+git clone https://github.com/prardhanmushke/university-database-project.git
